@@ -1,0 +1,288 @@
+.footer-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.footer-emblem:hover {
+  border-color: var(--accent, #d4af37);
+  transform: translateY(-2px);
+}
+
+.footer-emblem-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 120px; /* жорстко тримаємо висоту, щоб не роздувало */
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.2);
+}
+
+.site-footer {
+  margin-top: 80px;
+  padding: 64px 24px 36px;
+  background-color: var(--bg-secondary, #0d0d0f);
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--text-main, #f4f4f5);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 0.6fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Колонка 1: Емблема бренду */
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer-emblem {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  letter-spacing: 0.18em;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-emblem:hover {
+  border-color: var(--accent, #d4af37);
+  transform: translateY(-2px);
+}
+
+.emblem-top,
+.emblem-bottom {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emblem-divider {
+  font-size: 13px;
+  opacity: 0.65;
+  margin: 2px 0;
+}
+
+.footer-tagline {
+  margin: 0;
+  max-width: 240px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* Колонка 2: Дві великі кнопки у стилі store-badges */
+.footer-actions-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-store-btn {
+  width: 100%;
+  max-width: 260px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: var(--bg-card, #151518);
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-store-btn:hover {
+  border-color: var(--accent, #d4af37);
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+.store-btn-sub {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #a1a1aa);
+}
+
+.store-btn-main {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Колонка 3: Вертикальні соцмережі */
+.footer-socials-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-social-link {
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-link:hover {
+  color: var(--accent, #d4af37);
+  background-color: rgba(255, 255, 255, 0.06);
+  transform: scale(1.08);
+}
+
+/* Колонка 4: Меню капсом */
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-nav-col a {
+  color: #f4f4f5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-nav-col a:hover {
+  color: var(--accent, #d4af37);
+  transform: translateX(3px);
+}
+
+/* Нижній центрований блок */
+.footer-bottom {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted, #9ca3af);
+}
+
+.footer-bottom p {
+  margin: 4px 0;
+}
+
+.footer-copy a {
+  color: #e4e4e7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-copy a:hover {
+  color: var(--accent, #d4af37);
+}
+
+.footer-legal {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Адаптація під планшет і телефон */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+  }
+
+  .footer-socials-col {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer {
+    padding: 48px 20px 28px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-brand-col,
+  .footer-nav-col {
+    align-items: center;
+  }
+
+  .footer-socials-col {
+    justify-content: center;
+  }
+}
+.footer-brand-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.footer-emblem:hover {
+  border-color: var(--accent, #d4af37);
+  background: rgba(212, 175, 55, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.footer-emblem-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  /* Компенсуємо великі зовнішні поля PNG та підсилюємо читабельність тонких ліній */
+  transform: scale(1.28);
+  filter: brightness(1.45) contrast(1.25);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.footer-emblem:hover .footer-emblem-img {
+  transform: scale(1.34);
+  filter: brightness(1.6) contrast(1.3);
+}

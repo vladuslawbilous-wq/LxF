@@ -1,88 +1,109 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BARBERS, LOCATIONS } from '../data/lagomData';
+import './BarbersPage.css';
+
+const locationLabels = Object.fromEntries(
+  (LOCATIONS || []).map((loc) => [loc.id, loc.shortName || loc.title || loc.id])
+);
+
+const FILTERS = [
+  { id: 'all', label: 'Усі майстри' },
+  { id: 'forma', label: locationLabels.forma || 'FORMA · Угорники' },
+  { id: 'lagom', label: locationLabels.lagom || 'LAGOM · Каскад' },
+];
+
+function getBarberLocations(barber) {
+  if (Array.isArray(barber.locationIds) && barber.locationIds.length > 0) {
+    return barber.locationIds;
+  }
+  return barber.locationId ? [barber.locationId] : [];
+}
 
 export default function BarbersPage() {
-  const [selectedLocation, setSelectedLocation] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('all');
 
-  const filteredBarbers =
-    selectedLocation === 'all'
-      ? BARBERS
-      : BARBERS.filter((barber) => barber.locationId === selectedLocation);
-
-  const getLocationName = (locationId) =>
-    LOCATIONS.find((loc) => loc.id === locationId)?.shortName || '';
+  const visibleBarbers = useMemo(() => {
+    if (activeFilter === 'all') return BARBERS;
+    return BARBERS.filter((barber) =>
+      getBarberLocations(barber).includes(activeFilter)
+    );
+  }, [activeFilter]);
 
   return (
-    <section className="section">
-      <div className="container">
-        <span className="eyebrow">Команда</span>
-        <h1 className="section-title">Наші барбери</h1>
-        <p className="section-subtitle">
-          Відфільтруйте майстрів за локацією — FORMA в Угорниках або LAGOM на Каскаді.
-        </p>
+    <section className="barbers-page" id="barbers">
+      <div className="barbers-container">
+        <h1 className="barbers-title">Наші майстри</h1>
 
-        <div className="filter-bar">
-          <button
-            type="button"
-            className={`filter-btn ${selectedLocation === 'all' ? 'active' : ''}`}
-            onClick={() => setSelectedLocation('all')}
-          >
-            Усі локації
-          </button>
-          {LOCATIONS.map((loc) => (
+        <div className="barbers-filters">
+          {FILTERS.map((filter) => (
             <button
-              key={loc.id}
+              key={filter.id}
               type="button"
-              className={`filter-btn ${selectedLocation === loc.id ? 'active' : ''}`}
-              onClick={() => setSelectedLocation(loc.id)}
+              onClick={() => setActiveFilter(filter.id)}
+              className={`barbers-filter-btn ${activeFilter === filter.id ? 'is-active' : ''}`}
             >
-              {loc.shortName}
+              {filter.label}
             </button>
           ))}
         </div>
 
-        <div className="grid-2">
-          {filteredBarbers.map((barber) => (
-            <div key={barber.id} className="card">
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '10px',
-                  marginBottom: '12px',
-                }}
-              >
-                <span className="badge">{getLocationName(barber.locationId)}</span>
-                <span className="muted" style={{ fontSize: '0.85rem' }}>
-                  {barber.role}
-                </span>
-              </div>
+        <div className="barbers-grid">
+          {visibleBarbers.map((barber) => {
+            const barberLocations = getBarberLocations(barber);
+            const locationText =
+              barberLocations.length > 1
+                ? barberLocations.map((id) => locationLabels[id] || id).join(' · ')
+                : locationLabels[barberLocations[0]] || barber.location || '';
 
-              <h3 style={{ marginBottom: '6px' }}>{barber.name}</h3>
-              <p
-                style={{
-                  color: 'var(--accent)',
-                  fontSize: '0.9rem',
-                  fontWeight: 500,
-                  marginBottom: '10px',
-                }}
-              >
-                {barber.specialty}
-              </p>
-              <p className="muted" style={{ fontSize: '0.93rem', marginBottom: '18px' }}>
-                {barber.bio}
-              </p>
+            return (
+              <article className="barber-card" key={barber.id}>
+                {barber.photo && (
+                  <div className="barber-photo-wrap">
+                    <img
+                      src={barber.photo}
+                      alt={barber.name}
+                      className="barber-photo"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
 
-              <Link
-                to={`/booking?location=${barber.locationId}&barber=${barber.id}`}
-                className="btn btn-primary btn-sm"
-              >
-                Записатися до майстра
-              </Link>
-            </div>
-          ))}
+                <div className="barber-body">
+                  {barber.role && (
+                    <span className="barber-badge">{barber.role}</span>
+                  )}
+
+                  <h2 className="barber-name">{barber.name}</h2>
+
+                  {locationText && (
+                    <p className="barber-location">{locationText}</p>
+                  )}
+
+                  {barber.specialty && (
+                    <p className="barber-specialty">{barber.specialty}</p>
+                  )}
+
+                  {barber.bio && (
+                    <p className="barber-bio">{barber.bio}</p>
+                  )}
+
+                  <Link
+                    to="/booking"
+                    state={{
+                      barberId: barber.id,
+                      barberName: barber.name,
+                      locationId: barberLocations[0] || '',
+                      locationIds: barberLocations,
+                    }}
+                    className="barber-btn"
+                  >
+                    Записатися
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

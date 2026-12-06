@@ -1,3 +1,11 @@
+import barber1 from '../assets/barbers/Сергій.jpg';
+import barber2 from '../assets/barbers/Володимир.jpg';
+import barber3 from '../assets/barbers/Уляна.jpg';
+import barber4 from '../assets/barbers/Інна.jpg';
+import barber5 from '../assets/barbers/Максим.jpg';
+import barber6 from '../assets/barbers/Стас.jpg';
+import barber7 from '../assets/barbers/Леся.jpg';
+import barber8 from '../assets/barbers/Марʼяна.jpg';
 export const BRAND = {
   name: 'LAGOM × FORMA',
   tagline: 'Точна форма, спокійний ритм і чоловічий сервіс у двох локаціях',
@@ -141,37 +149,81 @@ export const SERVICES = [
 // TODO: Підставити реальних майстрів мережі та їхні спеціалізації
 export const BARBERS = [
   {
-    id: 'barber-forma-1',
-    name: 'Майстер FORMA №1',
-    role: 'Барбер',
-    locationId: 'forma',
+    id: 'barber-1',
+    name: 'Сергій',
+    role: 'Старший Барбер',
+    photo: barber1,
+    locationIds: ['forma', 'lagom'],
     experience: 'Досвід у барберінгу',
     specialty: 'Класика, Fade, робота з текстурою',
     bio: 'Уважний підхід до форми та чистоти ліній у локації FORMA на Героїв Миколаєва.',
   },
   {
     id: 'barber-forma-2',
-    name: 'Майстер FORMA №2',
-    role: 'Барбер',
-    locationId: 'forma',
+    name: 'Володимир',
+    role: 'Старший Барбер',
+    photo: barber2,
+    locationId: 'lagom',
     experience: 'Досвід у барберінгу',
     specialty: 'Стрижки та моделювання бороди',
     bio: 'Підбирає стрижку під щоденний стиль і допомагає з простим доглядом удома.',
   },
   {
     id: 'barber-lagom-1',
-    name: 'Майстер LAGOM №1',
+    name: 'Уляна',
     role: 'Барбер',
     locationId: 'lagom',
+    photo: barber3,
     experience: 'Досвід у барберінгу',
     specialty: 'Чоловічі стрижки, контуринг бороди',
     bio: 'Працює в локації LAGOM на Каскаді — акцент на акуратність і комфорт клієнта.',
   },
   {
     id: 'barber-lagom-2',
-    name: 'Майстер LAGOM №2',
+    name: 'Інна',
     role: 'Барбер',
     locationId: 'lagom',
+    photo: barber4,
+    experience: 'Досвід у барберінгу',
+    specialty: 'Сучасні форми та комплекси',
+    bio: 'Поєднує точну техніку з невимушеною атмосферою сучасної перукарні.',
+  },
+  {
+    id: 'barber-lagom-3',
+    name: 'Максим',
+    role: 'Барбер',
+    locationId: 'lagom',
+    photo: barber5,
+    experience: 'Досвід у барберінгу',
+    specialty: 'Сучасні форми та комплекси',
+    bio: 'Поєднує точну техніку з невимушеною атмосферою сучасної перукарні.',
+  },
+  {
+    id: 'barber-lagom-4',
+    name: 'Стас',
+    role: 'Барбер',
+    locationId: 'lagom',
+    photo: barber6,
+    experience: 'Досвід у барберінгу',
+    specialty: 'Сучасні форми та комплекси',
+    bio: 'Поєднує точну техніку з невимушеною атмосферою сучасної перукарні.',
+  },
+  {
+    id: 'barber-lagom-5',
+    name: 'Леся',
+    role: 'Молодший Барбер',
+    locationId: 'lagom',
+    photo: barber7,
+    experience: 'Досвід у барберінгу',
+    specialty: 'Сучасні форми та комплекси',
+    bio: 'Поєднує точну техніку з невимушеною атмосферою сучасної перукарні.',
+  },
+   {
+    id: 'barber-lagom-6',
+    name: 'Марʼяна',
+    role: 'Молодший Барбер',
+    locationId: 'lagom',
+    photo: barber8,
     experience: 'Досвід у барберінгу',
     specialty: 'Сучасні форми та комплекси',
     bio: 'Поєднує точну техніку з невимушеною атмосферою сучасної перукарні.',

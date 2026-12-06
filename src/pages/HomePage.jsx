@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom';
 import './HomePage.css';
+import heroBg from '../assets/fon.jpg';
 import lfLogo from '../assets/lf-logo.png';
 import FaqSection from '../components/FaqSection';
 import { BRAND, LOCATIONS, POPULAR_SERVICES, formatPrice } from '../data/lagomData';
+
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
+      <section
+        className="hero"
+        style={{
+          '--hero-bg-image': `url(${heroBg})`,
+        }}
+      >
         <div className="container hero-grid">
           <div>
             <span className="eyebrow">Мережа барбершопів · {BRAND.instagramHandle}</span>

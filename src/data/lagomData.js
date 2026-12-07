@@ -202,7 +202,7 @@ export const BARBERS = [
     id: 'barber-lagom-4',
     name: 'Стас',
     role: 'Барбер',
-    locationId: 'lagom',
+    locationId: 'forma',
     photo: barber6,
     experience: 'Досвід у барберінгу',
     specialty: 'Сучасні форми та комплекси',

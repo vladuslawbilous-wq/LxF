@@ -33,10 +33,10 @@ export const LOCATIONS = [
     district: 'Угорники',
     address: 'вул. Героїв Миколаєва 129a, с. Угорники, Івано-Франківська обл.',
     hours: 'Пн–Нд: 10:00 – 20:00',
-    phone: '+380683393209',
-    phoneDisplay: '+38 (068) 339-32-09',
+    phone: '+380989695195',
+    phoneDisplay: '+38 (098) 969-51-95',
     mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=вул.+Героїв+Миколаєва+Угорники+Івано-Франківськ',
+      'https://maps.app.goo.gl/s1n28ccgKtoWNu6Z7?g_st=ic',
     description:
       'Локація в Угорниках з фокусом на чітку геометрію стрижок, чисті переходи та комфортну атмосферу.',
   },
@@ -153,7 +153,7 @@ export const BARBERS = [
     name: 'Сергій',
     role: 'Старший Барбер',
     photo: barber1,
-    locationIds: ['forma', 'lagom'],
+    locationId: 'lagom',
     experience: 'Досвід у барберінгу',
     specialty: 'Класика, Fade, робота з текстурою',
     bio: 'Уважний підхід до форми та чистоти ліній у локації FORMA на Героїв Миколаєва.',
